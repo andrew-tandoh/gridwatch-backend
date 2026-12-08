@@ -15,6 +15,8 @@ app.use('/api/reports', require('./routes/reports'));
 
 app.use('/api/tips', require('./routes/tips'));
 
+
+
 app.use('/api/admin', require('./routes/admin'));
 
 app.get('/api/health', async (req, res) => {
