@@ -4,7 +4,25 @@ require('dotenv').config();
 const pool = require('./db');
 
 const app = express();
-app.use(cors());
+const allowedOrigins = [
+  'http://localhost:5500',
+  'http://127.0.0.1:5500',
+  'https://andrew-tandoh.github.io'
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    // Allow requests with no origin (curl, Postman, server-to-server)
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    console.warn('Blocked CORS origin:', origin);
+    callback(null, false); // Return 200 without CORS headers instead of throwing
+  },
+  credentials: false
+}));
+
 app.use(express.json());
 
 app.use('/api/auth', require('./routes/auth'));
